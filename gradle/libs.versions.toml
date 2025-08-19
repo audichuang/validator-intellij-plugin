@@ -1,0 +1,23 @@
+[versions]
+# Plugins
+intellijPlatform = "2.1.0"
+kotlin = "1.9.24"
+changelog = "2.3.0"
+
+# Libraries
+annotations = "24.0.0"
+junit = "4.13.2"
+mockito = "5.8.0"
+
+[libraries]
+annotations = { module = "org.jetbrains:annotations", version.ref = "annotations" }
+junit = { module = "junit:junit", version.ref = "junit" }
+mockito-core = { module = "org.mockito:mockito-core", version.ref = "mockito" }
+
+[plugins]
+intellijPlatform = { id = "org.jetbrains.intellij.platform", version.ref = "intellijPlatform" }
+kotlin = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+changelog = { id = "org.jetbrains.changelog", version.ref = "changelog" }
+
+[bundles]
+testing = ["junit", "mockito-core"]

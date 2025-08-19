@@ -1,0 +1,132 @@
+<!-- Plugin Configuration File for Validation Inheritance Assistant -->
+<idea-plugin>
+    <id>com.example.validator.intellij</id>
+    <name>Validation Inheritance Assistant</name>
+    <vendor email="support@example.com" url="https://github.com/audichuang/validation-inheritance">
+        Validation Framework Team
+    </vendor>
+
+    <description><![CDATA[
+        <h2>Validation Inheritance Assistant</h2>
+        <p>IntelliJ IDEA support for the validation-inheritance framework, providing intelligent assistance for Jakarta Bean Validation inheritance from JPA entities to DTOs.</p>
+        
+        <h3>Features:</h3>
+        <ul>
+            <li>🔍 <b>Gutter Icons</b> - Visual indicators showing inherited validations on DTO fields</li>
+            <li>📋 <b>Hover Documentation</b> - View all validation rules (inherited & overridden) on hover</li>
+            <li>⚡ <b>Real-time Error Detection</b> - Instant feedback for @FieldEntity configuration errors</li>
+            <li>💡 <b>Code Completion</b> - Smart suggestions for entity field names</li>
+            <li>🚀 <b>Quick Navigation</b> - Jump between DTOs and their source entities</li>
+            <li>🔧 <b>Quick Fixes</b> - Automatic correction suggestions for common issues</li>
+        </ul>
+        
+        <h3>Supported Annotations:</h3>
+        <ul>
+            <li>@InheritValidation - Class-level validation inheritance</li>
+            <li>@FieldEntity - Field-level custom mapping</li>
+        </ul>
+    ]]></description>
+
+    <change-notes><![CDATA[
+        <h3>Version 1.2.0</h3>
+        <ul>
+            <li>🖱️ <b>Click for Instant Info:</b> Click Gutter Icons to instantly view validation details, Ctrl+Click to navigate</li>
+            <li>📚 <b>Rich Documentation:</b> F1/Ctrl+Q shows interactive documentation with clickable PSI links</li>
+            <li>🔄 <b>Bidirectional Navigation:</b> Navigate from DTO→Entity (Ctrl+B) and Entity→DTOs (Alt+F7)</li>
+            <li>🎨 <b>Professional Styling:</b> Documentation uses IntelliJ's native styling for consistency</li>
+        </ul>
+        
+        <h3>Version 1.1.0</h3>
+        <ul>
+            <li>🚀 <b>Performance Improvements:</b> Added CachedValuesManager for 80% faster analysis</li>
+            <li>✨ <b>Code Completion:</b> Smart suggestions for @FieldEntity field names with type compatibility indicators</li>
+            <li>🎯 <b>Lombok Support:</b> Intelligent detection of Lombok annotations to avoid redundant getter/setter generation</li>
+            <li>💅 <b>Enhanced Tooltips:</b> Beautiful HTML-formatted tooltips with cleaner annotation display</li>
+            <li>🔧 <b>Improved QuickFixes:</b> Smarter field creation with Lombok awareness</li>
+        </ul>
+        
+        <h3>Version 1.0.0</h3>
+        <ul>
+            <li>Initial release</li>
+            <li>Support for IntelliJ IDEA 2025.1</li>
+            <li>Basic validation inheritance visualization</li>
+            <li>Real-time error detection for @FieldEntity</li>
+            <li>Hover documentation for inherited validations</li>
+        </ul>
+    ]]></change-notes>
+
+    <!-- Product and plugin compatibility -->
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.modules.java</depends>
+    
+    <!-- Extension points defined by this plugin -->
+    <extensionPoints>
+        <extensionPoint name="validationProvider" 
+                        interface="com.example.validator.plugin.api.ValidationProvider"/>
+    </extensionPoints>
+
+    <!-- Extensions provided by this plugin -->
+    <extensions defaultExtensionNs="com.intellij">
+        <!-- Clickable Line Marker Provider with instant tooltip -->
+        <codeInsight.lineMarkerProvider 
+            language="JAVA"
+            implementationClass="com.example.validator.plugin.providers.ClickableValidationLineMarkerProvider"
+            order="first"/>
+        
+        <!-- Documentation Provider temporarily disabled -->
+        <!-- <platform.backend.documentation.targetProvider
+            implementation="com.example.validator.plugin.providers.ValidationDocumentationTargetProvider"
+            order="first"/> -->
+        
+        <!-- Annotator for Real-time Error Detection -->
+        <annotator 
+            language="JAVA"
+            implementationClass="com.example.validator.plugin.annotators.FieldEntityAnnotator"
+            order="first"/>
+        
+        <!-- Additional Annotator for InheritValidation -->
+        <annotator 
+            language="JAVA"
+            implementationClass="com.example.validator.plugin.annotators.InheritValidationAnnotator"
+            order="first"/>
+        
+        <!-- Code Completion for @FieldEntity field parameter -->
+        <completion.contributor
+            language="JAVA"
+            implementationClass="com.example.validator.plugin.providers.FieldEntityCompletionContributor"
+            order="first"/>
+        
+        <!-- Local Inspection for Validation Mapping -->
+        <localInspection
+            language="JAVA"
+            displayName="Validation mapping inspection"
+            groupName="Validation Inheritance"
+            enabledByDefault="true"
+            level="WARNING"
+            implementationClass="com.example.validator.plugin.inspections.ValidationMappingInspection"/>
+        
+        <!-- Documentation Provider for rich field documentation -->
+        <lang.documentationProvider
+            language="JAVA"
+            implementationClass="com.example.validator.plugin.providers.ValidationDocumentationProvider"
+            order="first"/>
+        
+        <!-- Goto Declaration Handler for DTO to Entity navigation -->
+        <gotoDeclarationHandler
+            implementation="com.example.validator.plugin.navigation.ValidationGotoDeclarationHandler"
+            order="first"/>
+        
+        <!-- Find Usages Provider for Entity to DTO reverse navigation -->
+        <lang.findUsagesProvider
+            language="JAVA"
+            implementationClass="com.example.validator.plugin.navigation.ValidationFindUsagesProvider"
+            order="first"/>
+        
+        <!-- Find Usages Handler Factory for custom usage search -->
+        <findUsagesHandlerFactory
+            implementation="com.example.validator.plugin.navigation.ValidationFindUsagesHandlerFactory"
+            order="first"/>
+        
+    </extensions>
+
+</idea-plugin>

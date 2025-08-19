@@ -1,0 +1,9 @@
+.gradle
+.idea
+.qodana
+build
+
+.intellijPlatform
+.kotlin
+
+temp
